@@ -1,0 +1,75 @@
+Coverage on the test window d_1914..d_1941 (inclusive bounds; model_expected = the model's own probability of covering, given discreteness; ci95 = Wilson interval of the observed share):
+      scale                   group band   n  items  coverage  ci95_low  ci95_high  model_expected  share_below  share_above
+      daily                     all  50% 280     10     0.679     0.622      0.731           0.668        0.125        0.196
+      daily                     all  95% 280     10     0.961     0.931      0.978           0.968        0.032        0.007
+      daily             high-volume  50% 140      5     0.514     0.432      0.596           0.537        0.250        0.236
+      daily             high-volume  95% 140      5     0.936     0.882      0.966           0.957        0.064        0.000
+      daily            intermittent  50% 140      5     0.843     0.774      0.894           0.799        0.000        0.157
+      daily            intermittent  95% 140      5     0.986     0.949      0.996           0.980        0.000        0.014
+      daily capped k (intermittent)  50%  84      3     0.869     0.781      0.925           0.795        0.000        0.131
+      daily capped k (intermittent)  95%  84      3     0.988     0.936      0.998           0.979        0.000        0.012
+7-day total                     all  50%  40     10     0.500     0.352      0.648           0.539        0.350        0.150
+7-day total                     all  95%  40     10     0.900     0.769      0.960           0.959        0.025        0.075
+7-day total             high-volume  50%  20      5     0.250     0.112      0.469           0.513        0.500        0.250
+7-day total             high-volume  95%  20      5     0.850     0.640      0.948           0.952        0.050        0.100
+7-day total            intermittent  50%  20      5     0.750     0.531      0.888           0.566        0.200        0.050
+7-day total            intermittent  95%  20      5     0.950     0.764      0.991           0.966        0.000        0.050
+7-day total capped k (intermittent)  50%  12      3     0.667     0.391      0.862           0.559        0.333        0.000
+7-day total capped k (intermittent)  95%  12      3     1.000     0.757      1.000           0.967        0.000        0.000
+
+Coverage per item:
+              coverage_50%       expected_50%       coverage_95%       expected_95%      
+scale          7-day total daily  7-day total daily  7-day total daily  7-day total daily
+item_id                                                                                  
+FOODS_2_353           1.00  0.86         0.56  0.80         1.00  1.00         0.96  0.98
+FOODS_3_064           0.25  0.46         0.51  0.54         0.75  1.00         0.95  0.96
+FOODS_3_252           0.75  0.61         0.51  0.54         1.00  0.93         0.95  0.96
+FOODS_3_586           0.25  0.54         0.51  0.54         1.00  0.96         0.95  0.96
+FOODS_3_587           0.00  0.50         0.51  0.53         0.50  0.96         0.95  0.96
+FOODS_3_714           0.00  0.46         0.52  0.54         1.00  0.82         0.95  0.96
+HOBBIES_1_161         0.75  0.86         0.56  0.80         1.00  1.00         0.97  0.98
+HOBBIES_1_408         1.00  0.82         0.56  0.80         1.00  0.96         0.97  0.98
+HOBBIES_2_124         0.25  0.93         0.56  0.79         1.00  1.00         0.97  0.98
+HOBBIES_2_129         0.75  0.75         0.60  0.81         0.75  0.96         0.97  0.98
+
+Randomized PIT, daily values (share per bin; 0.10 each if calibrated):
+          all  high-volume  intermittent  capped k (intermittent)
+pit_bin                                                          
+0.0-0.1 0.132        0.121         0.143                    0.143
+0.1-0.2 0.121        0.114         0.129                    0.155
+0.2-0.3 0.100        0.093         0.107                    0.131
+0.3-0.4 0.064        0.057         0.071                    0.083
+0.4-0.5 0.093        0.114         0.071                    0.048
+0.5-0.6 0.093        0.093         0.093                    0.095
+0.6-0.7 0.093        0.079         0.107                    0.083
+0.7-0.8 0.125        0.136         0.114                    0.119
+0.8-0.9 0.107        0.129         0.086                    0.083
+0.9-1.0 0.071        0.064         0.079                    0.060
+
+Point accuracy of the predicted mean (test window):
+      item_id  mean_actual  mean_pred   MAE  RMSSE  bias        group      k                   hit_clip
+  FOODS_2_353        1.107      1.325 1.188  0.552 1.197 intermittent  0.712                         no
+  FOODS_3_064       28.286     24.713 6.429  0.804 0.874  high-volume 15.738                         no
+  FOODS_3_252       38.714     38.801 7.828  0.603 1.002  high-volume 24.682                         no
+  FOODS_3_586       41.250     41.094 7.233  0.501 0.996  high-volume 38.527                         no
+  FOODS_3_587       22.821     27.232 9.131  0.786 1.193  high-volume  6.097                         no
+  FOODS_3_714       19.179     23.729 6.862  0.596 1.237  high-volume 15.489                         no
+HOBBIES_1_161        0.857      1.147 1.009  0.486 1.338 intermittent  0.500 overdispersion cap (k=0.5)
+HOBBIES_1_408        1.250      1.367 1.624  0.369 1.093 intermittent  0.500 overdispersion cap (k=0.5)
+HOBBIES_2_124        0.714      1.785 1.566  0.485 2.500 intermittent  0.500 overdispersion cap (k=0.5)
+HOBBIES_2_129        1.393      1.058 1.102  0.455 0.759 intermittent  1.036                         no
+
+Mean over items:
+               MAE  RMSSE
+group                    
+high-volume  7.497  0.658
+intermittent 1.298  0.469
+
+Weekly variance ratio, high-volume items, k window d_1858..d_1913 (8 non-overlapping weeks, fit A):
+                     item_id  weeks  mean_weekly_resid  mean_model_sd  ratio  ratio_ci95_low  ratio_ci95_high  ratio_centred  ratio_centred_ci95_low  ratio_centred_ci95_high
+                 FOODS_3_064      8               3.43          21.20   2.09            0.95             7.66           2.32                    1.01                     9.60
+                 FOODS_3_252      8               5.23          24.80   0.76            0.35             2.80           0.82                    0.36                     3.38
+                 FOODS_3_586      8               2.63          23.07   0.56            0.25             2.04           0.61                    0.27                     2.53
+                 FOODS_3_587      8              -4.51          33.55   3.14            1.43            11.51           3.64                    1.59                    15.07
+                 FOODS_3_714      8             -13.92          18.97   1.73            0.79             6.35           1.63                    0.71                     6.74
+pooled (5 high-volume items)     40              -1.43          24.32   1.65            1.12             2.71           1.80                    1.19                     3.07

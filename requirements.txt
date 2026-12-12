@@ -1,0 +1,13 @@
+# Python 3.11. PySpark also needs Java 17 or later on PATH / JAVA_HOME.
+# The HOPs GIF export (kaleido) needs Google Chrome or Chromium installed.
+numpy==2.4.6
+pandas==2.3.3     # PySpark 4.3 does not fully support pandas 3 yet
+pyarrow==26.0.1
+pyspark==4.3.0
+lightgbm==4.7.0
+scipy==1.17.1
+altair==6.4.0
+vl-convert-python==1.9.0.post1
+plotly==7.2.0
+kaleido==1.5.2
+pillow==13.0.0

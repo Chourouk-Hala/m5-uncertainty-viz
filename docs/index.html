@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showing forecast uncertainty: fan chart, quantile dotplot, HOPs</title>
+<style>
+  body { font-family: Helvetica, Arial, sans-serif; color: #222; max-width: 1180px; margin: 2rem auto; padding: 0 1rem; line-height: 1.45; }
+  h1 { font-size: 1.5rem; margin-bottom: .3rem; }
+  h2 { font-size: 1.1rem; margin: 1.6rem 0 .4rem; }
+  .muted { color: #555; font-size: .92rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 1rem; }
+  iframe { border: 0; width: 100%; display: block; }
+  select { font-size: 1rem; padding: .25rem; }
+  table { border-collapse: collapse; font-size: .95rem; margin: .6rem 0; }
+  td, th { padding: .25rem .8rem; border-bottom: 1px solid #ddd; text-align: left; }
+</style>
+</head>
+<body>
+<h1>Showing forecast uncertainty for a stock decision</h1>
+<p class="muted">M5 (Walmart) data, store CA_1, 10 items, test window 25 Apr – 22 May 2016. Three charts of the same
+1,000 forecast sample paths, each answering: <i>what is the probability that demand over these 7 days exceeds the
+stock level?</i> Black marks show what actually happened. Code, method and limitations are in the repository README.</p>
+
+<p><label for="pick"><b>Item and week</b></label> <select id="pick"></select></p>
+
+<table>
+  <tr><th>P(7-day demand &gt; stock level)</th><th>value</th></tr>
+  <tr><td>from all 1,000 sample paths</td><td id="p-samples"></td></tr>
+  <tr><td>as the quantile dotplot shows it (20 dots)</td><td id="p-dotplot"></td></tr>
+  <tr><td>as the HOPs show it (50 frames)</td><td id="p-hops"></td></tr>
+  <tr><td>actual 7-day total</td><td id="actual"></td></tr>
+</table>
+
+<div class="grid">
+  <div><h2>Fan chart (cumulative)</h2><iframe id="fan" title="fan chart" style="height:470px"></iframe></div>
+  <div><h2>Quantile dotplot</h2><iframe id="dotplot" title="quantile dotplot" style="height:330px"></iframe></div>
+  <div><h2>Hypothetical outcome plot</h2><iframe id="hops" title="hypothetical outcome plot" style="height:520px"></iframe></div>
+</div>
+
+<h2>Context: daily fan chart for the item (all 4 weeks)</h2>
+<p class="muted">Not part of the comparison. Daily bands look calibrated, while weekly totals are too narrow; see the
+README's calibration section.</p>
+<iframe id="daily" title="daily fan chart" style="height:470px; max-width:820px"></iframe>
+
+<script src="gallery.js"></script>
+<script>
+"use strict";
+const pick = document.getElementById("pick");
+for (const t of ITEM_WEEKS) {
+  const o = document.createElement("option");
+  o.value = t.stem; o.textContent = `${t.item_id} (${t.group}), week ${t.week}: ${t.dates}, stock level ${t.stock_level}`;
+  pick.appendChild(o);
+}
+const pct = p => (100 * p).toFixed(1) + "%";
+function show(stem) {
+  const t = ITEM_WEEKS.find(x => x.stem === stem);
+  for (const c of ["fan", "dotplot", "hops"]) document.getElementById(c).src = `charts/${stem}_${c}.html`;
+  document.getElementById("daily").src = `charts/${t.item_id}_daily_fan.html`;
+  document.getElementById("p-samples").textContent = pct(t.p_samples);
+  document.getElementById("p-dotplot").textContent = pct(t.p_dotplot);
+  document.getElementById("p-hops").textContent = pct(t.p_hops);
+  document.getElementById("actual").textContent = `${t.actual_total} units`;
+  history.replaceState(null, "", "#" + stem);
+}
+pick.addEventListener("change", () => show(pick.value));
+const start = location.hash.slice(1);
+if (ITEM_WEEKS.some(t => t.stem === start)) pick.value = start;
+show(pick.value);
+</script>
+</body>
+</html>

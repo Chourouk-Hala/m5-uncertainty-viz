@@ -1,0 +1,162 @@
+Selection rule: Items on sale for all of the last 365 training days (d_1549..d_1913). High-volume: no zero run longer than 3 days (longer = stockout); the 5 with the highest mean daily sales. Intermittent: zero-sales share in [0.6, 0.85] and no zero run longer than 28 days; the 5 with the highest mean daily sales, at most 2 per department.
+      item_id   dept_id  n_days  mean_daily_sales  zero_share  longest_zero_run        group
+  FOODS_3_586   FOODS_3     365            43.392       0.003                 1  high-volume
+  FOODS_3_252   FOODS_3     365            38.701       0.003                 1  high-volume
+  FOODS_3_064   FOODS_3     365            28.408       0.003                 1  high-volume
+  FOODS_3_587   FOODS_3     365            27.444       0.003                 1  high-volume
+  FOODS_3_714   FOODS_3     365            22.967       0.003                 1  high-volume
+HOBBIES_1_408 HOBBIES_1     365             1.455       0.685                11 intermittent
+HOBBIES_2_129 HOBBIES_2     365             1.249       0.627                16 intermittent
+HOBBIES_1_161 HOBBIES_1     365             1.167       0.600                11 intermittent
+HOBBIES_2_124 HOBBIES_2     365             1.058       0.668                21 intermittent
+  FOODS_2_353   FOODS_2     365             1.058       0.652                19 intermittent
+
+Fit A: train d_<1830 (4,365,670 rows), early stopping on d_1830..d_1857, metrics and k on d_1858..d_1913
+learning rate 0.08, early-stopping metric: tweedie deviance (variance power 1.1), patience 50 rounds, max 1500
+[100]	valid_0's tweedie: 14.4185
+best iteration: 73 (tweedie deviance on the early-stopping window: 14.4183)
+
+Validation metrics on d_1858..d_1913 (out of sample, fit A, not used for early stopping):
+                       mean_actual  mean_pred    MAE   RMSE  RMSSE  bias
+FOODS_3_586                 37.768     37.392  6.716  8.127  0.462 0.990
+FOODS_3_252                 35.304     34.557  7.149  8.880  0.500 0.979
+FOODS_3_064                 25.107     24.617  5.860  7.665  0.855 0.980
+FOODS_3_587                 27.250     27.894 10.231 12.596  0.925 1.024
+FOODS_3_714                 18.911     20.899  5.679  6.840  0.479 1.105
+HOBBIES_1_408                1.482      1.452  2.264  3.639  0.602 0.980
+HOBBIES_2_129                1.125      1.287  1.375  1.805  0.517 1.144
+HOBBIES_1_161                1.268      0.944  1.482  2.546  1.018 0.744
+HOBBIES_2_124                1.607      0.955  1.703  3.085  0.816 0.594
+FOODS_2_353                  1.357      1.200  1.478  2.042  0.735 0.884
+ALL 3049 items (mean)        1.483      1.505  1.138  1.474  0.730 1.015
+
+Volume-decile pools (all CA_1 items):
+               items  min_mean_pred  max_mean_pred  alpha_pool  k_pool
+volume_decile                                                         
+1                305          0.047          0.197       0.828   1.207
+2                305          0.197          0.307       1.490   0.671
+3                305          0.307          0.449       0.953   1.049
+4                305          0.449          0.600       0.945   1.058
+5                305          0.602          0.769       0.648   1.544
+6                304          0.769          0.989       0.739   1.354
+7                305          0.991          1.287       0.755   1.324
+8                305          1.289          1.801       0.556   1.798
+9                305          1.802          3.341       0.493   2.028
+10               305          3.353         52.836       0.309   3.235
+
+Dispersion (alpha = 1/k; pool = one method-of-moments alpha per decile of mean predicted sales; weight on item = m/(m+50), m = expected units in the 56-day window; alpha clipped to (0.001, 2.0)):
+      item_id  volume_decile        m  alpha_raw  k_raw  alpha_pool  k_pool  weight      k                   hit_clip
+  FOODS_3_586             10 2093.925      0.019 52.100       0.309   3.235   0.977 38.527                         no
+  FOODS_3_252             10 1935.193      0.034 29.784       0.309   3.235   0.975 24.682                         no
+  FOODS_3_064             10 1378.578      0.055 18.304       0.309   3.235   0.965 15.738                         no
+  FOODS_3_587             10 1562.049      0.159  6.274       0.309   3.235   0.969  6.097                         no
+  FOODS_3_714             10 1170.365      0.054 18.480       0.309   3.235   0.959 15.489                         no
+HOBBIES_1_408              8   81.326      4.863  0.206       0.556   1.798   0.619  0.500 overdispersion cap (k=0.5)
+HOBBIES_2_129              7   72.079      1.111  0.900       0.755   1.324   0.590  1.036                         no
+HOBBIES_1_161              6   52.840      5.851  0.171       0.739   1.354   0.514  0.500 overdispersion cap (k=0.5)
+HOBBIES_2_124              6   53.496      8.751  0.114       0.739   1.354   0.517  0.500 overdispersion cap (k=0.5)
+  FOODS_2_353              7   67.197      1.887  0.530       0.755   1.324   0.573  0.712                         no
+
+Fit B: train d_<1914 with 73 trees, predict d_1914..d_1941
+
+Sample check over the 28 test days (mean of daily values):
+      item_id  pred_mean  sample_mean  ratio  nb_var  sample_var
+  FOODS_2_353      1.325        1.330  1.004   3.988       4.009
+  FOODS_3_064     24.713       24.768  1.002  64.914      64.632
+  FOODS_3_252     38.801       38.770  0.999 104.749     105.658
+  FOODS_3_586     41.094       41.037  0.999  88.178      87.699
+  FOODS_3_587     27.232       27.325  1.003 153.889     156.715
+  FOODS_3_714     23.729       23.603  0.995  62.635      62.273
+HOBBIES_1_161      1.147        1.146  0.999   4.031       4.035
+HOBBIES_1_408      1.367        1.368  1.001   5.521       5.604
+HOBBIES_2_124      1.785        1.803  1.010   8.929       9.363
+HOBBIES_2_129      1.058        1.053  0.996   2.194       2.192
+
+Stock levels (rule in stock_levels.csv):
+      item_id        group  week  first_day  last_day  target_prob  stock_level  true_prob
+  FOODS_3_586  high-volume     1       1914      1920        0.200          315      0.218
+  FOODS_3_586  high-volume     2       1921      1927        0.350          305      0.363
+  FOODS_3_586  high-volume     3       1928      1934        0.500          280      0.523
+  FOODS_3_586  high-volume     4       1935      1941        0.650          265      0.634
+  FOODS_3_252  high-volume     1       1914      1920        0.350          280      0.355
+  FOODS_3_252  high-volume     2       1921      1927        0.500          285      0.490
+  FOODS_3_252  high-volume     3       1928      1934        0.650          255      0.665
+  FOODS_3_252  high-volume     4       1935      1941        0.800          240      0.779
+  FOODS_3_064  high-volume     1       1914      1920        0.500          150      0.547
+  FOODS_3_064  high-volume     2       1921      1927        0.650          165      0.610
+  FOODS_3_064  high-volume     3       1928      1934        0.800          150      0.826
+  FOODS_3_064  high-volume     4       1935      1941        0.200          220      0.173
+  FOODS_3_587  high-volume     1       1914      1920        0.650          195      0.649
+  FOODS_3_587  high-volume     2       1921      1927        0.800          160      0.786
+  FOODS_3_587  high-volume     3       1928      1934        0.200          215      0.204
+  FOODS_3_587  high-volume     4       1935      1941        0.350          190      0.337
+  FOODS_3_714  high-volume     1       1914      1920        0.800          145      0.832
+  FOODS_3_714  high-volume     2       1921      1927        0.200          190      0.193
+  FOODS_3_714  high-volume     3       1928      1934        0.350          175      0.303
+  FOODS_3_714  high-volume     4       1935      1941        0.500          155      0.523
+HOBBIES_1_408 intermittent     1       1914      1920        0.200           16      0.191
+HOBBIES_1_408 intermittent     2       1921      1927        0.350           10      0.320
+HOBBIES_1_408 intermittent     3       1928      1934        0.500            7      0.493
+HOBBIES_1_408 intermittent     4       1935      1941        0.650            6      0.626
+HOBBIES_2_129 intermittent     1       1914      1920        0.350            7      0.337
+HOBBIES_2_129 intermittent     2       1921      1927        0.500            6      0.489
+HOBBIES_2_129 intermittent     3       1928      1934        0.650            5      0.594
+HOBBIES_2_129 intermittent     4       1935      1941        0.800            5      0.801
+HOBBIES_1_161 intermittent     1       1914      1920        0.500            5      0.461
+HOBBIES_1_161 intermittent     2       1921      1927        0.650            4      0.675
+HOBBIES_1_161 intermittent     3       1928      1934        0.800            4      0.833
+HOBBIES_1_161 intermittent     4       1935      1941        0.200           11      0.219
+HOBBIES_2_124 intermittent     1       1914      1920        0.650            5      0.688
+HOBBIES_2_124 intermittent     2       1921      1927        0.800            7      0.821
+HOBBIES_2_124 intermittent     3       1928      1934        0.200           21      0.196
+HOBBIES_2_124 intermittent     4       1935      1941        0.350           11      0.333
+  FOODS_2_353 intermittent     1       1914      1920        0.800            4      0.806
+  FOODS_2_353 intermittent     2       1921      1927        0.200           15      0.182
+  FOODS_2_353 intermittent     3       1928      1934        0.350           10      0.372
+  FOODS_2_353 intermittent     4       1935      1941        0.500            7      0.513
+
+Items on a clip limit (pre-specified rule, kept): ['HOBBIES_1_408', 'HOBBIES_1_161', 'HOBBIES_2_124']
+k sensitivity: P(7-day demand > stock level) with capped vs uncapped shrunk k:
+      item_id  week  stock_level  k_capped  k_uncapped  p_capped  p_uncapped  change
+HOBBIES_1_408     1           16     0.500       0.310     0.191       0.207   0.016
+HOBBIES_1_408     2           10     0.500       0.310     0.320       0.338   0.018
+HOBBIES_1_408     3            7     0.500       0.310     0.493       0.463  -0.030
+HOBBIES_1_408     4            6     0.500       0.310     0.626       0.585  -0.041
+HOBBIES_1_161     1            5     0.500       0.297     0.461       0.489   0.028
+HOBBIES_1_161     2            4     0.500       0.297     0.675       0.567  -0.108
+HOBBIES_1_161     3            4     0.500       0.297     0.833       0.753  -0.080
+HOBBIES_1_161     4           11     0.500       0.297     0.219       0.230   0.011
+HOBBIES_2_124     1            5     0.500       0.205     0.688       0.572  -0.116
+HOBBIES_2_124     2            7     0.500       0.205     0.821       0.665  -0.156
+HOBBIES_2_124     3           21     0.500       0.205     0.196       0.225   0.029
+HOBBIES_2_124     4           11     0.500       0.205     0.333       0.339   0.006
+
+Spike days (sales >= 10) of the capped items, last 365 training days (in_k_window: d_1858..d_1913; pred_fit_a: fit A's predicted mean that day):
+      item_id  day       date  sales event_name_1  snap_CA  in_k_window  pred_fit_a
+HOBBIES_1_161 1638 2015-07-24     15         none        0        False         NaN
+HOBBIES_1_161 1673 2015-08-28     12         none        0        False         NaN
+HOBBIES_1_161 1701 2015-09-25     15         none        0        False         NaN
+HOBBIES_1_161 1747 2015-11-10     12         none        1        False         NaN
+HOBBIES_1_161 1790 2015-12-23     11         none        0        False         NaN
+HOBBIES_1_161 1794 2015-12-27     11         none        0        False         NaN
+HOBBIES_1_161 1899 2016-04-10     13         none        1         True        1.08
+HOBBIES_1_408 1573 2015-05-20     12         none        0        False         NaN
+HOBBIES_1_408 1599 2015-06-15     12         none        0        False         NaN
+HOBBIES_1_408 1609 2015-06-25     10         none        0        False         NaN
+HOBBIES_1_408 1641 2015-07-27     15         none        0        False         NaN
+HOBBIES_1_408 1682 2015-09-06     12         none        1        False         NaN
+HOBBIES_1_408 1773 2015-12-06     17         none        1        False         NaN
+HOBBIES_1_408 1803 2016-01-05     10         none        1        False         NaN
+HOBBIES_1_408 1810 2016-01-12     15         none        0        False         NaN
+HOBBIES_1_408 1864 2016-03-06     11         none        1         True        1.95
+HOBBIES_1_408 1868 2016-03-10     16         none        1         True        0.84
+HOBBIES_1_408 1886 2016-03-28     10         none        0         True        1.44
+HOBBIES_1_408 1906 2016-04-17     15         none        0         True        1.79
+HOBBIES_2_124 1646 2015-08-01     10         none        1        False         NaN
+HOBBIES_2_124 1713 2015-10-07     12         none        1        False         NaN
+HOBBIES_2_124 1718 2015-10-12     10  ColumbusDay        0        False         NaN
+HOBBIES_2_124 1752 2015-11-15     15         none        0        False         NaN
+HOBBIES_2_124 1783 2015-12-16     12         none        0        False         NaN
+HOBBIES_2_124 1829 2016-01-31     10         none        0        False         NaN
+HOBBIES_2_124 1860 2016-03-02     14         none        1         True        1.21
+HOBBIES_2_124 1891 2016-04-02     15         none        1         True        1.10

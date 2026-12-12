@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axis": {"domainColor": "#888", "grid": false, "labelFont": "Helvetica, Arial, sans-serif", "labelFontSize": 11, "tickColor": "#888", "titleFont": "Helvetica, Arial, sans-serif", "titleFontSize": 12}, "legend": {"labelFont": "Helvetica, Arial, sans-serif", "titleFont": "Helvetica, Arial, sans-serif"}, "title": {"anchor": "start", "font": "Helvetica, Arial, sans-serif", "fontSize": 14, "subtitleColor": "#444", "subtitleFontSize": 11}}, "layer": [{"data": {"name": "data-0567375d8cf253b5478498afac7e39aa"}, "mark": {"type": "area", "color": "#d6e6f4", "opacity": 1}, "encoding": {"x": {"axis": {"labelAngle": 0, "labelExpr": "split(datum.label, '|')", "labelLineHeight": 13}, "field": "dlabel", "scale": {"padding": 0.15, "type": "point"}, "sort": ["Mon|16 May", "Tue|17 May", "Wed|18 May", "Thu|19 May", "Fri|20 May", "Sat|21 May", "Sun|22 May"], "title": null, "type": "ordinal"}, "y": {"field": "q025", "title": "Cumulative demand since start of week (units)", "type": "quantitative"}, "y2": {"field": "q975"}}}, {"data": {"name": "data-0567375d8cf253b5478498afac7e39aa"}, "mark": {"type": "area", "color": "#a6c8e6", "opacity": 1}, "encoding": {"x": {"axis": {"labelAngle": 0, "labelExpr": "split(datum.label, '|')", "labelLineHeight": 13}, "field": "dlabel", "scale": {"padding": 0.15, "type": "point"}, "sort": ["Mon|16 May", "Tue|17 May", "Wed|18 May", "Thu|19 May", "Fri|20 May", "Sat|21 May", "Sun|22 May"], "title": null, "type": "ordinal"}, "y": {"field": "q100", "title": "Cumulative demand since start of week (units)", "type": "quantitative"}, "y2": {"field": "q900"}}}, {"data": {"name": "data-0567375d8cf253b5478498afac7e39aa"}, "mark": {"type": "area", "color": "#5b9bd0", "opacity": 1}, "encoding": {"x": {"axis": {"labelAngle": 0, "labelExpr": "split(datum.label, '|')", "labelLineHeight": 13}, "field": "dlabel", "scale": {"padding": 0.15, "type": "point"}, "sort": ["Mon|16 May", "Tue|17 May", "Wed|18 May", "Thu|19 May", "Fri|20 May", "Sat|21 May", "Sun|22 May"], "title": null, "type": "ordinal"}, "y": {"field": "q250", "title": "Cumulative demand since start of week (units)", "type": "quantitative"}, "y2": {"field": "q750"}}}, {"data": {"name": "data-0567375d8cf253b5478498afac7e39aa"}, "mark": {"type": "line", "color": "#08306b", "strokeWidth": 2}, "encoding": {"x": {"axis": {"labelAngle": 0, "labelExpr": "split(datum.label, '|')", "labelLineHeight": 13}, "field": "dlabel", "scale": {"padding": 0.15, "type": "point"}, "sort": ["Mon|16 May", "Tue|17 May", "Wed|18 May", "Thu|19 May", "Fri|20 May", "Sat|21 May", "Sun|22 May"], "title": null, "type": "ordinal"}, "y": {"field": "q500", "type": "quantitative"}}}, {"data": {"name": "data-9ef1db0ba23abee9b9ce5b2ddc3759e1"}, "mark": {"type": "rule", "color": "#D55E00", "strokeDash": [6, 4], "strokeWidth": 2}, "encoding": {"y": {"field": "s", "type": "quantitative"}}}, {"data": {"name": "data-02ce6f37f0260ed2a83aa5a3d6dc377b"}, "mark": {"type": "text", "align": "left", "color": "#D55E00", "dy": -7, "font": "Helvetica, Arial, sans-serif", "fontSize": 11}, "encoding": {"text": {"field": "t", "type": "nominal"}, "x": {"axis": {"labelAngle": 0, "labelExpr": "split(datum.label, '|')", "labelLineHeight": 13}, "field": "dlabel", "scale": {"padding": 0.15, "type": "point"}, "sort": ["Mon|16 May", "Tue|17 May", "Wed|18 May", "Thu|19 May", "Fri|20 May", "Sat|21 May", "Sun|22 May"], "title": null, "type": "ordinal"}, "y": {"field": "s", "type": "quantitative"}}}, {"data": {"name": "data-7fa7103a57baa5d28a70b94604b1c46b"}, "mark": {"type": "line", "color": "#000000", "point": {"color": "#000000", "size": 30}, "strokeWidth": 2}, "encoding": {"x": {"axis": {"labelAngle": 0, "labelExpr": "split(datum.label, '|')", "labelLineHeight": 13}, "field": "dlabel", "scale": {"padding": 0.15, "type": "point"}, "sort": ["Mon|16 May", "Tue|17 May", "Wed|18 May", "Thu|19 May", "Fri|20 May", "Sat|21 May", "Sun|22 May"], "title": null, "type": "ordinal"}, "y": {"field": "cum", "type": "quantitative"}}}, {"data": {"name": "data-e4af9f1b299b4cc987dbdfc3d19c1926"}, "mark": {"type": "text", "align": "right", "color": "#000000", "dx": -6, "dy": -10, "font": "Helvetica, Arial, sans-serif", "fontSize": 11, "fontWeight": "bold"}, "encoding": {"text": {"field": "t", "type": "nominal"}, "x": {"axis": {"labelAngle": 0, "labelExpr": "split(datum.label, '|')", "labelLineHeight": 13}, "field": "dlabel", "scale": {"padding": 0.15, "type": "point"}, "sort": ["Mon|16 May", "Tue|17 May", "Wed|18 May", "Thu|19 May", "Fri|20 May", "Sat|21 May", "Sun|22 May"], "title": null, "type": "ordinal"}, "y": {"field": "cum", "type": "quantitative"}}}], "height": 300, "title": {"text": "HOBBIES_2_129: will demand over 7 days exceed 5 units?", "subtitle": ["Fan chart. Week 4: Mon 16 May \u2013 Sun 22 May 2016.", "Bands: 50%, 80% and 95% of sample paths (darkest = 50%). Line: median.", "Black: actual cumulative demand."]}, "width": 520, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-0567375d8cf253b5478498afac7e39aa": [{"day": 1935, "q025": 0.0, "q100": 0.0, "q250": 0.0, "q500": 1.0, "q750": 2.0, "q900": 3.0, "q975": 6.0, "dlabel": "Mon|16 May"}, {"day": 1936, "q025": 0.0, "q100": 0.0, "q250": 1.0, "q500": 2.0, "q750": 3.0, "q900": 5.0, "q975": 8.0, "dlabel": "Tue|17 May"}, {"day": 1937, "q025": 0.0, "q100": 0.0, "q250": 1.0, "q500": 3.0, "q750": 5.0, "q900": 7.0, "q975": 10.0, "dlabel": "Wed|18 May"}, {"day": 1938, "q025": 0.0, "q100": 1.0, "q250": 2.0, "q500": 4.0, "q750": 6.0, "q900": 8.0, "q975": 12.0, "dlabel": "Thu|19 May"}, {"day": 1939, "q025": 1.0, "q100": 2.0, "q250": 3.0, "q500": 5.0, "q750": 8.0, "q900": 11.0, "q975": 14.0, "dlabel": "Fri|20 May"}, {"day": 1940, "q025": 1.0, "q100": 3.0, "q250": 5.0, "q500": 7.0, "q750": 10.0, "q900": 13.0, "q975": 17.0, "dlabel": "Sat|21 May"}, {"day": 1941, "q025": 2.0, "q100": 4.0, "q250": 6.0, "q500": 9.0, "q750": 12.0, "q900": 15.0, "q975": 20.024999999999977, "dlabel": "Sun|22 May"}], "data-9ef1db0ba23abee9b9ce5b2ddc3759e1": [{"s": 5}], "data-02ce6f37f0260ed2a83aa5a3d6dc377b": [{"s": 5, "dlabel": "Mon|16 May", "t": "stock level 5"}], "data-7fa7103a57baa5d28a70b94604b1c46b": [{"dlabel": "Mon|16 May", "cum": 1}, {"dlabel": "Tue|17 May", "cum": 5}, {"dlabel": "Wed|18 May", "cum": 5}, {"dlabel": "Thu|19 May", "cum": 7}, {"dlabel": "Fri|20 May", "cum": 11}, {"dlabel": "Sat|21 May", "cum": 19}, {"dlabel": "Sun|22 May", "cum": 21}], "data-e4af9f1b299b4cc987dbdfc3d19c1926": [{"dlabel": "Sun|22 May", "cum": 21, "t": "actual 21"}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

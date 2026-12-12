@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axis": {"domainColor": "#888", "grid": false, "labelFont": "Helvetica, Arial, sans-serif", "labelFontSize": 11, "tickColor": "#888", "titleFont": "Helvetica, Arial, sans-serif", "titleFontSize": 12}, "legend": {"labelFont": "Helvetica, Arial, sans-serif", "titleFont": "Helvetica, Arial, sans-serif"}, "title": {"anchor": "start", "font": "Helvetica, Arial, sans-serif", "fontSize": 14, "subtitleColor": "#444", "subtitleFontSize": 11}}, "layer": [{"data": {"name": "data-656fb4f36f841bca8c15c49f88275ddf"}, "mark": {"type": "circle", "color": "#0072B2", "opacity": 1, "size": 341.2262815948737}, "encoding": {"x": {"field": "x", "scale": {"domain": [118.0, 224.0], "nice": false}, "title": "Total demand over the 7 days (units)", "type": "quantitative"}, "y": {"axis": null, "field": "stack", "scale": {"domain": [0, 3.5]}, "type": "quantitative"}}}, {"data": {"name": "data-b70a97d9dea40e6aed8c6e61687883bb"}, "mark": {"type": "rule", "color": "#D55E00", "strokeDash": [6, 4], "strokeWidth": 2}, "encoding": {"x": {"field": "x", "type": "quantitative"}}}, {"data": {"name": "data-7532e35534cdf58897fa09a8bf4b205c"}, "mark": {"type": "text", "align": "left", "color": "#D55E00", "dx": 5, "font": "Helvetica, Arial, sans-serif", "fontSize": 11}, "encoding": {"text": {"field": "t", "type": "nominal"}, "x": {"field": "x", "type": "quantitative"}, "y": {"axis": null, "field": "y", "scale": {"domain": [0, 3.5]}, "type": "quantitative"}}}, {"data": {"name": "data-e4e8d84dbe6ade2d3cfa573a4566f9bb"}, "mark": {"type": "rule", "color": "#000000", "strokeWidth": 2}, "encoding": {"x": {"field": "x", "type": "quantitative"}, "y": {"axis": null, "field": "y0", "scale": {"domain": [0, 3.5]}, "type": "quantitative"}, "y2": {"field": "y1"}}}, {"data": {"name": "data-e4e8d84dbe6ade2d3cfa573a4566f9bb"}, "mark": {"type": "text", "align": "center", "color": "#000000", "dy": -8, "font": "Helvetica, Arial, sans-serif", "fontSize": 11, "fontWeight": "bold"}, "encoding": {"text": {"field": "t", "type": "nominal"}, "x": {"field": "x", "type": "quantitative"}, "y": {"axis": null, "field": "y1", "scale": {"domain": [0, 3.5]}, "type": "quantitative"}}}], "height": 120, "title": {"text": "FOODS_3_064: will demand over 7 days exceed 150 units?", "subtitle": ["Quantile dotplot. Week 3: Mon 09 May \u2013 Sun 15 May 2016.", "Each dot is a 5% chance (20 dots). Dots right of the dashed line: demand above the stock level.", "Black line: actual 7-day total."]}, "width": 520, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-656fb4f36f841bca8c15c49f88275ddf": [{"value": 130, "x": 128.0, "stack": 1}, {"value": 140, "x": 138.0, "stack": 1}, {"value": 146, "x": 148.0, "stack": 1}, {"value": 151, "x": 153.0, "stack": 1}, {"value": 155, "x": 153.0, "stack": 2}, {"value": 158, "x": 158.0, "stack": 1}, {"value": 160, "x": 158.0, "stack": 2}, {"value": 162, "x": 163.0, "stack": 1}, {"value": 165, "x": 163.0, "stack": 2}, {"value": 168, "x": 168.0, "stack": 1}, {"value": 171, "x": 173.0, "stack": 1}, {"value": 174, "x": 173.0, "stack": 2}, {"value": 177, "x": 178.0, "stack": 1}, {"value": 179, "x": 178.0, "stack": 2}, {"value": 183, "x": 183.0, "stack": 1}, {"value": 186, "x": 188.0, "stack": 1}, {"value": 190, "x": 188.0, "stack": 2}, {"value": 196, "x": 198.0, "stack": 1}, {"value": 202, "x": 203.0, "stack": 1}, {"value": 215, "x": 213.0, "stack": 1}], "data-b70a97d9dea40e6aed8c6e61687883bb": [{"x": 150.5}], "data-7532e35534cdf58897fa09a8bf4b205c": [{"x": 150.5, "y": 3.2, "t": "stock level 150"}], "data-e4e8d84dbe6ade2d3cfa573a4566f9bb": [{"x": 214.0, "y0": 0, "y1": 2.6, "t": "actual 214"}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>
