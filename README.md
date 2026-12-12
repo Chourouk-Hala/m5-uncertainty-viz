@@ -5,6 +5,15 @@ same forecast (a fan chart, a quantile dotplot and hypothetical outcome plots, H
 calibration of the forecast behind them. This project compares the three charts analytically, using the
 forecast's own probabilities.
 
+**Main findings**
+
+- Daily forecast bands are well calibrated, but weekly totals of the high-volume items are overconfident:
+  only 5 of 20 weeks fall inside the 50% band.
+- The quantile dotplot shows the forecast's probability most precisely: never more than 0.025 off.
+- HOPs with 50 frames can mislead: the share of frames above the stock level is up to 0.22 away from the
+  forecast's probability, and more than 0.10 away in 9 of 40 item-weeks.
+- None of the charts reveals the forecast's weekly overconfidence.
+
 Method details, diagnostics and all example item-weeks are in [NOTES.md](NOTES.md). All charts for
 every item-week are in the gallery, `docs/index.html`.
 
@@ -79,8 +88,9 @@ decisions in a transit task, with CDFs performing nearly as well (Fernandes et a
 
 **HOPs.** Each frame is one concrete possible week, but reading P means counting frames over a 20-second
 loop, and even a perfect count gives the share in the 50 frames shown, not the forecast's probability.
-That share is more than 0.10 off in 9 of 40 item-weeks; two item-weeks are more than 3 SD off, which
-NOTES.md looks into. In earlier studies, HOPs led to much more accurate judgments than error bars and
+That share is more than 0.10 off in 9 of 40 item-weeks. Two item-weeks are more than 3 SD off;
+checks found no coding error and no shared random stream between items (z-scores in
+`outputs/chart_probabilities.csv`, checks in NOTES.md). In earlier studies, HOPs led to much more accurate judgments than error bars and
 violin plots about two or three quantities, but accuracy was similar across all three for most questions
 about a single quantity (Hullman, Resnick and Adar 2015). HOPs also helped untrained observers judge
 trends in ambiguous data (Kale et al. 2019). The stock question concerns a single quantity, so neither
